@@ -1,0 +1,380 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const stack = [
+  { name: "YOLO World", role: "Open vocabulary object detection" },
+  { name: "Custom NLU Transformer", role: "Natural language understanding, 25+ intents" },
+  { name: "Flask", role: "Backend, 9 endpoints handling model inference" },
+  { name: "React Native", role: "Cross platform mobile app" },
+];
+
+const results = [
+  { value: "4.0", label: "Average design rating (out of 5)" },
+  { value: "5/7", label: "Would use Peek" },
+  { value: "6/7", label: "Had a clear first action" },
+];
+
+const shots = [
+  { src: "/peek/homepage.jpg", alt: "Peek home screen", cap: "Home. On-device, no cloud." },
+  { src: "/peek/detection.jpg", alt: "Peek object detection with confidence scores", cap: "Live detection with confidence scores." },
+  { src: "/peek/smart-replace.jpg", alt: "Peek Smart Replace feature", cap: "Smart Replace across 8 stores." },
+  { src: "/peek/watchlist.png", alt: "Peek Watchlist feature", cap: "Watchlist with automatic checks." },
+];
+---
+<Layout title="Peek — Tommaso Quintiliani">
+  <main>
+    <a href="/" class="back">← Back</a>
+
+    <section class="hero">
+      <span class="tag">AI · Computer Vision</span>
+      <h1 class="title">Peek</h1>
+      <p class="subtitle">
+        A fully local AI system that tracks objects around your home. Built end to end, from the model to the app.
+      </p>
+    </section>
+
+    <section class="video-section">
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/9bIRn9aBOrw"
+          title="Peek demo"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="block-label">Overview</p>
+      <div class="block-grid">
+        <div>
+          <h3 class="block-h">The problem</h3>
+          <p class="block-p">
+            We lose track of where we put things at home. Existing solutions rely on the cloud, raising privacy concerns, or need extra hardware like tags on every object.
+          </p>
+        </div>
+        <div>
+          <h3 class="block-h">The approach</h3>
+          <p class="block-p">
+            Peek uses a camera and open vocabulary detection to recognize objects by natural language. Everything runs locally on device, so nothing leaves your home. Privacy is a foundation, not a feature.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="block-label">How it's built</p>
+      <div class="stack">
+        {stack.map((s) => (
+          <div class="stack-row">
+            <span class="stack-name">{s.name}</span>
+            <span class="stack-role">{s.role}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="block-label">Screens</p>
+      <div class="gallery">
+        {shots.map((shot) => (
+          <figure class="shot">
+            <img src={shot.src} alt={shot.alt} />
+            <figcaption>{shot.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="block-label">User testing</p>
+      <p class="testing-intro">
+        Validated with 7 testers, 3 in person in Barcelona and 4 synthetic personas.
+      </p>
+      <div class="results">
+        {results.map((r) => (
+          <div class="result-card">
+            <span class="result-value">{r.value}</span>
+            <span class="result-label">{r.label}</span>
+          </div>
+        ))}
+      </div>
+      <p class="testing-note">
+        Privacy was the main concern raised by testers, which Peek answers by design since everything runs locally.
+      </p>
+    </section>
+
+    <a href="/unlovable" class="next">
+      <span class="next-label">Next project</span>
+      <span class="next-title">Unlovable →</span>
+    </a>
+
+    <div id="lightbox" class="lightbox">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .back {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1rem;
+    margin: 2rem 0 4rem;
+    transition: color 0.3s ease;
+  }
+  .back:hover { color: var(--accent); }
+
+  .hero { margin-bottom: 4rem; }
+
+  .tag {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+
+  .title {
+    font-size: clamp(3rem, 12vw, 8rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 1rem 0;
+  }
+
+  .subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: #aaa;
+    max-width: 700px;
+    line-height: 1.5;
+  }
+
+  .video-section { margin-bottom: 6rem; }
+
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #222;
+  }
+
+  .video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .block {
+    margin-bottom: 6rem;
+    padding-top: 4rem;
+    border-top: 1px solid #222;
+  }
+
+  .block-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .block-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+  }
+
+  .block-h {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .block-p {
+    font-size: 1.1rem;
+    color: #aaa;
+    line-height: 1.7;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stack-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #222;
+  }
+
+  .stack-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--fg);
+  }
+
+  .stack-role {
+    font-size: 1rem;
+    color: #888;
+    text-align: right;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .shot {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #222;
+    background: #111;
+    transition: border-color 0.3s ease;
+  }
+
+  .shot:hover { border-color: var(--accent); }
+
+  .shot img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #0a0a0a;
+    cursor: zoom-in;
+  }
+
+  .shot figcaption {
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    color: #888;
+  }
+
+  .testing-intro {
+    font-size: 1.2rem;
+    color: #aaa;
+    margin-bottom: 3rem;
+    max-width: 600px;
+  }
+
+  .results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .result-card {
+    padding: 2.5rem 2rem;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .result-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .result-value {
+    display: block;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .result-label {
+    font-size: 0.95rem;
+    color: #888;
+  }
+
+  .testing-note {
+    font-size: 1.1rem;
+    color: #aaa;
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 4rem 0;
+    border-top: 1px solid #222;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .next:hover .next-title { color: var(--accent); }
+
+  .next-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  .next-title {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 800;
+    color: var(--fg);
+    transition: color 0.3s ease;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 2rem;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+</style>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const shots = document.querySelectorAll('.shot img');
+
+  shots.forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightbox.addEventListener('click', () => {
+    lightbox.classList.remove('open');
+  });
+</script>

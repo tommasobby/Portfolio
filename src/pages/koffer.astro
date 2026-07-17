@@ -1,0 +1,247 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Koffer — Tommaso Quintiliani">
+  <main>
+    <a href="/" class="back">← Back</a>
+
+    <section class="hero">
+      <span class="tag">Brand Identity</span>
+      <h1 class="title">Koffer</h1>
+      <p class="subtitle">
+        A brand built from scratch for a sustainable food packaging company. Communication Design exam.
+      </p>
+    </section>
+
+    <figure class="photo logo-img">
+      <img src="/koffer/logo.png" alt="Koffer logo" />
+    </figure>
+
+    <section class="block">
+      <div class="text-narrow">
+        <p class="block-label">The name</p>
+        <p class="block-p">
+          Koffer means suitcase in German. Like a suitcase keeps your things safe on a journey, Koffer protects and preserves food on its trip from the packaging to your table. The whole identity grows from that idea: care, protection, and freshness that travels well.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="text-narrow">
+        <p class="block-label">The mark</p>
+        <p class="block-p">
+          The logo is a suitcase drawn entirely from stylized food icons, from fruit and vegetables to cutlery. It signals exactly what the brand carries and does, in one image, with a bold sans serif wordmark underneath.
+        </p>
+      </div>
+      <figure class="photo type-img">
+        <img src="/koffer/type.png" alt="Koffer typography" />
+      </figure>
+    </section>
+
+    <section class="block">
+      <div class="text-narrow">
+        <p class="block-label">Packaging</p>
+        <p class="block-p">
+          The identity applied across formats, from shipping boxes with a custom icon pattern to kraft coffee bags. Consistent, sustainable, and recognizable at a glance.
+        </p>
+      </div>
+      <figure class="photo wide">
+        <img src="/koffer/box.png" alt="Koffer box packaging" />
+      </figure>
+      <figure class="photo wide">
+        <img src="/koffer/coffee.png" alt="Koffer coffee bag packaging" />
+      </figure>
+    </section>
+
+    <section class="block">
+      <div class="text-narrow">
+        <p class="block-label">In the world</p>
+        <p class="block-p">
+          Brought to life in advertising, with the tagline "Gusta la freschezza, sorridi ad ogni boccone", taste the freshness, smile at every bite.
+        </p>
+      </div>
+      <figure class="photo wide">
+        <img src="/koffer/billboard.png" alt="Koffer billboard advertising" />
+      </figure>
+    </section>
+
+    <a href="/desk-3d" class="next">
+      <span class="next-label">Next project</span>
+      <span class="next-title">3D Desk Reconstruction →</span>
+    </a>
+
+    <div id="lightbox" class="lightbox">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .back {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1rem;
+    margin: 2rem 0 4rem;
+    transition: color 0.3s ease;
+  }
+  .back:hover { color: var(--accent); }
+
+  .hero { margin-bottom: 4rem; }
+
+  .tag {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+
+  .title {
+    font-size: clamp(3rem, 12vw, 8rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 1rem 0;
+  }
+
+  .subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: #aaa;
+    max-width: 700px;
+    line-height: 1.5;
+  }
+
+  .photo {
+    margin: 0 0 2rem;
+    border-radius: 16px;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .photo img {
+    width: 100%;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .logo-img {
+    margin-bottom: 6rem;
+    background: #f5f5f0;
+    padding: 4rem 2rem;
+    border-radius: 16px;
+  }
+
+  .logo-img img {
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    max-height: 460px;
+    margin: 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .type-img img {
+    aspect-ratio: 16 / 8;
+    object-fit: contain;
+  }
+
+  .photo.wide img {
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+  }
+
+  .block {
+    margin-bottom: 5rem;
+    padding-top: 4rem;
+    border-top: 1px solid #222;
+  }
+
+  .text-narrow {
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+  }
+
+  .block-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .block-p {
+    font-size: 1.15rem;
+    color: #ccc;
+    line-height: 1.7;
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 4rem 0;
+    border-top: 1px solid #222;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .next:hover .next-title { color: var(--accent); }
+
+  .next-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  .next-title {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 800;
+    color: var(--fg);
+    transition: color 0.3s ease;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 2rem;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+</style>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const imgs = document.querySelectorAll('.photo img');
+
+  imgs.forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightbox.addEventListener('click', () => {
+    lightbox.classList.remove('open');
+  });
+</script>

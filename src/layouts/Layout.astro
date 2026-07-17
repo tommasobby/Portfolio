@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+const { title = "Tommaso Quintiliani" } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <ClientRouter />
+  </head>
+  <body>
+    <div class="cursor-glow" transition:persist="cursor-glow"></div>
+    <div class="cursor-ring" transition:persist="cursor-ring"></div>
+    <div class="cursor-dot" transition:persist="cursor-dot"></div>
+
+    <slot />
+
+    <script>
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      let mx = window.innerWidth / 2;
+      let my = window.innerHeight / 2;
+      let ringX = mx, ringY = my, glowX = mx, glowY = my;
+      let dot, ring, glow, observer;
+
+      window.addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        if (dot) dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+      });
+
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest('a, button, .project, .shot, .photo, .footer-card')) {
+          ring?.classList.add('is-hover');
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        if (e.target.closest('a, button, .project, .shot, .photo, .footer-card')) {
+          ring?.classList.remove('is-hover');
+        }
+      });
+
+      function loop() {
+        ringX = lerp(ringX, mx, 0.16);
+        ringY = lerp(ringY, my, 0.16);
+        glowX = lerp(glowX, mx, 0.06);
+        glowY = lerp(glowY, my, 0.06);
+        if (ring) ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+        if (glow) glow.style.transform = `translate(${glowX}px, ${glowY}px) translate(-50%, -50%)`;
+        requestAnimationFrame(loop);
+      }
+      loop();
+
+      function setup() {
+        dot = document.querySelector('.cursor-dot');
+        ring = document.querySelector('.cursor-ring');
+        glow = document.querySelector('.cursor-glow');
+
+        observer?.disconnect();
+
+        const targets = document.querySelectorAll(
+          'main section:not(.hero), main figure, main .project, main .compare, main footer'
+        );
+
+        observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        targets.forEach((el) => {
+          el.classList.add('reveal');
+          observer.observe(el);
+        });
+      }
+
+      document.addEventListener('astro:page-load', setup);
+    </script>
+  </body>
+</html>

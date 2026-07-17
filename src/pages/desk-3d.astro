@@ -1,0 +1,218 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="3D Desk Reconstruction — Tommaso Quintiliani">
+  <main>
+    <a href="/" class="back">← Back</a>
+
+    <section class="hero">
+      <span class="tag">3D · Computer Graphics</span>
+      <h1 class="title">3D Desk Reconstruction</h1>
+      <p class="subtitle">
+        A photorealistic 3D recreation of my real desk, modeled and rendered from a single photograph. Computer Graphics exam.
+      </p>
+    </section>
+
+    <section class="block first">
+      <div class="text-narrow">
+        <p class="block-label">The brief</p>
+        <p class="block-p">
+          Recreate your own desk in 3D, starting from a real photo, modeling around ten objects and matching the original as closely as possible. The challenge was all in the details: lighting, materials, proportions, and camera framing.
+        </p>
+      </div>
+    </section>
+
+    <div class="compare">
+      <figure class="compare-item">
+        <img src="/desk-3d/original.jpeg" alt="Original photo of the desk" />
+        <figcaption>Original photo</figcaption>
+      </figure>
+      <figure class="compare-item">
+        <img src="/desk-3d/render.jpg" alt="3D render of the desk" />
+        <figcaption>3D render</figcaption>
+      </figure>
+    </div>
+
+    <section class="block">
+      <div class="text-narrow">
+        <p class="block-label">The process</p>
+        <p class="block-p">
+          Built entirely in 3ds Max over two weeks, from scratch. Every object was modeled by hand, then textured, lit, and framed to match the reference. The lamp, the speakers, the laptop, the controller, down to the water bottle, each one rebuilt to sit right in the scene.
+        </p>
+      </div>
+    </section>
+
+    <a href="/" class="next">
+      <span class="next-label">Back to</span>
+      <span class="next-title">All projects →</span>
+    </a>
+
+    <div id="lightbox" class="lightbox">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .back {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1rem;
+    margin: 2rem 0 4rem;
+    transition: color 0.3s ease;
+  }
+  .back:hover { color: var(--accent); }
+
+  .hero { margin-bottom: 4rem; }
+
+  .tag {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 9vw, 6.5rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 1rem 0;
+  }
+
+  .subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: #aaa;
+    max-width: 700px;
+    line-height: 1.5;
+  }
+
+  .block {
+    margin-bottom: 4rem;
+    padding-top: 4rem;
+    border-top: 1px solid #222;
+  }
+
+  .block.first {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .text-narrow {
+    max-width: 640px;
+  }
+
+  .block-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .block-p {
+    font-size: 1.15rem;
+    color: #ccc;
+    line-height: 1.7;
+  }
+
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .compare-item {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #222;
+  }
+
+  .compare-item img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    cursor: zoom-in;
+  }
+
+  .compare-item figcaption {
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    color: #888;
+    background: #111;
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 4rem 0;
+    border-top: 1px solid #222;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .next:hover .next-title { color: var(--accent); }
+
+  .next-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  .next-title {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 800;
+    color: var(--fg);
+    transition: color 0.3s ease;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 2rem;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+</style>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const imgs = document.querySelectorAll('.compare-item img');
+
+  imgs.forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightbox.addEventListener('click', () => {
+    lightbox.classList.remove('open');
+  });
+</script>

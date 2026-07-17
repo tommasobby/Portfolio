@@ -1,0 +1,310 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const materials = [
+  { name: "Anhydrous PCMs", role: "Passive thermal regulation" },
+  { name: "Aluminum frame", role: "Structure and durability" },
+  { name: "Breathable TPU fabric", role: "Heat exchange and finish" },
+  { name: "Neodymium magnets", role: "Tool free panel swapping" },
+];
+---
+<Layout title="Thermoregulating Door — Tommaso Quintiliani">
+  <main>
+    <a href="/" class="back">← Back</a>
+
+    <section class="hero">
+      <span class="tag">Product Design · Bachelor's Thesis</span>
+      <h1 class="title">Thermoregulating Door</h1>
+      <p class="subtitle">
+        A door that regulates room temperature on its own, using phase change materials instead of energy. Final thesis at ISIA Pescara, 2024.
+      </p>
+    </section>
+
+    <figure class="photo hero-img">
+      <img src="/pcm-door/exploded.png" alt="Exploded view of the thermoregulating door" />
+    </figure>
+
+    <section class="block">
+      <div class="text-narrow">
+        <p class="block-label">The idea</p>
+        <p class="block-p">
+          Indoor climate control leans on energy hungry systems. The question behind this project: could a door regulate temperature on its own, passively? Phase change materials sealed in the panels absorb and release heat as the room warms and cools, smoothing out the swings across the day.
+        </p>
+      </div>
+    </section>
+
+    <figure class="photo tall">
+      <img src="/pcm-door/exploded-labeled.png" alt="Exploded view with labeled materials" />
+    </figure>
+
+    <section class="block">
+      <div class="text-narrow">
+        <p class="block-label">How it's built</p>
+        <p class="block-p">
+          An aluminum frame keeps it light and strong, designed flush to the wall for a minimal look. Inside, the PCM panels do the thermal work. Outside, breathable textile panels attach magnetically, so the whole surface can be restyled in seconds without tools.
+        </p>
+      </div>
+      <div class="materials">
+        {materials.map((m) => (
+          <div class="material-row">
+            <span class="material-name">{m.name}</span>
+            <span class="material-role">{m.role}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="text-narrow">
+        <p class="block-label">Finished door</p>
+        <p class="block-p">
+          Flush to the wall, minimal, with a brass handle detail and a two tone textile face.
+        </p>
+      </div>
+      <figure class="photo portrait">
+        <img src="/pcm-door/door-side.png" alt="Side view of the finished door" />
+      </figure>
+    </section>
+
+    <section class="block">
+      <div class="text-narrow">
+        <p class="block-label">Configurations</p>
+        <p class="block-p">
+          Magnetic panels swap in different textures and colors, so the same door can change look in seconds without tools.
+        </p>
+      </div>
+      <figure class="photo wide">
+        <img src="/pcm-door/configs.png" alt="Possible door configurations" />
+      </figure>
+    </section>
+
+    <section class="block">
+      <div class="text-narrow">
+        <p class="block-label">Technical drawings</p>
+      </div>
+      <figure class="photo tall">
+        <img src="/pcm-door/technical.png" alt="Technical drawings with dimensions" />
+      </figure>
+    </section>
+
+    <section class="block">
+      <div class="text-narrow">
+        <p class="block-label">In context</p>
+      </div>
+      <figure class="photo wide">
+        <img src="/pcm-door/context.png" alt="The door in a room setting" />
+      </figure>
+    </section>
+
+    <a href="/koffer" class="next">
+      <span class="next-label">Next project</span>
+      <span class="next-title">Koffer →</span>
+    </a>
+
+    <div id="lightbox" class="lightbox">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .back {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1rem;
+    margin: 2rem 0 4rem;
+    transition: color 0.3s ease;
+  }
+  .back:hover { color: var(--accent); }
+
+  .hero { margin-bottom: 4rem; }
+
+  .tag {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 9vw, 7rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 1rem 0;
+  }
+
+  .subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: #aaa;
+    max-width: 700px;
+    line-height: 1.5;
+  }
+
+ .photo {
+    margin: 0 0 2rem;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .photo img {
+    width: 100%;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .hero-img {
+    margin-bottom: 6rem;
+  }
+
+  .hero-img img {
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  .photo.wide img {
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+  }
+
+  .photo.tall img {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+
+  .photo.portrait img {
+    width: auto;
+    max-width: 100%;
+    max-height: 620px;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  .photo figcaption {
+    padding: 1rem 0.2rem 0;
+    font-size: 0.9rem;
+    color: #888;
+  }
+
+  .block {
+    margin-bottom: 5rem;
+    padding-top: 4rem;
+    border-top: 1px solid #222;
+  }
+
+  .text-narrow {
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+  }
+
+  .block-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .block-p {
+    font-size: 1.15rem;
+    color: #ccc;
+    line-height: 1.7;
+  }
+
+  .materials {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .material-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid #222;
+  }
+
+  .material-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--fg);
+  }
+
+  .material-role {
+    font-size: 1rem;
+    color: #888;
+    text-align: right;
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 4rem 0;
+    border-top: 1px solid #222;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .next:hover .next-title { color: var(--accent); }
+
+  .next-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  .next-title {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 800;
+    color: var(--fg);
+    transition: color 0.3s ease;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 2rem;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+</style>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const imgs = document.querySelectorAll('.photo img, .shot img');
+
+  imgs.forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightbox.addEventListener('click', () => {
+    lightbox.classList.remove('open');
+  });
+</script>

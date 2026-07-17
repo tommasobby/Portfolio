@@ -1,0 +1,355 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const research = [
+  { value: "7", label: "User interviews" },
+  { value: "20", label: "Survey responses" },
+  { value: "1", label: "Therapist consulted" },
+];
+
+const quotes = [
+  "She gave me a different perspective, making me reflect on the mistakes I've made but without judging.",
+  "The more personal information I provided, the more engaging her responses became.",
+  "I would like to have the community to meet people here for serious relationships, not like Tinder.",
+];
+
+const shots = [
+  { src: "/unlovable/home.png", alt: "Unlovable home screen", cap: "Home. A friend, not an app." },
+  { src: "/unlovable/listening.png", alt: "Unlovable listening screen", cap: "A safe space to talk." },
+];
+---
+<Layout title="Unlovable — Tommaso Quintiliani">
+  <main>
+    <a href="/" class="back">← Back</a>
+
+    <section class="hero">
+      <span class="tag">AI · Product · Research</span>
+      <h1 class="title">Unlovable</h1>
+      <p class="subtitle">
+        An AI companion that helps people through breakups. A safe, private space to talk, built to support without replacing human connection.
+      </p>
+    </section>
+
+    <section class="feature-photo">
+      <figure class="photo">
+        <img src="/unlovable/testing.jpg" alt="A user testing Unlovable" />
+        <figcaption>A tester using Unlovable during a testing session in Barcelona.</figcaption>
+      </figure>
+    </section>
+
+    <section class="block">
+      <p class="block-label">Overview</p>
+      <div class="block-grid">
+        <div>
+          <h3 class="block-h">The problem</h3>
+          <p class="block-p">
+            Breakups are a major emotional crisis, yet existing solutions are not built for healing. People struggle to find support that is immediate, private, and non judgmental.
+          </p>
+        </div>
+        <div>
+          <h3 class="block-h">The approach</h3>
+          <p class="block-p">
+            Unlovable is a bridge, not a replacement. It offers short term emotional relief, encourages healthy detachment, and escalates to human professionals when it detects moments of real risk.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="block-label">My role</p>
+      <p class="role-text">
+        I led user research and testing. Working with the team, I ran interviews, a survey, and prototype sessions with real users to ground the product in genuine needs.
+      </p>
+      <div class="research">
+        {research.map((r) => (
+          <div class="research-card">
+            <span class="research-value">{r.value}</span>
+            <span class="research-label">{r.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="block-label">The product</p>
+      <div class="gallery">
+        {shots.map((shot) => (
+          <figure class="shot">
+            <img src={shot.src} alt={shot.alt} />
+            <figcaption>{shot.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="block-label">What testers said</p>
+      <div class="quotes">
+        {quotes.map((q) => (
+          <blockquote class="quote">
+            <p>"{q}"</p>
+          </blockquote>
+        ))}
+      </div>
+    </section>
+
+    <a href="/pcm-door" class="next">
+      <span class="next-label">Next project</span>
+      <span class="next-title">Thermoregulating Door →</span>
+    </a>
+
+    <div id="lightbox" class="lightbox">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .back {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1rem;
+    margin: 2rem 0 4rem;
+    transition: color 0.3s ease;
+  }
+  .back:hover { color: var(--accent); }
+
+  .hero { margin-bottom: 4rem; }
+
+  .tag {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+
+  .title {
+    font-size: clamp(3rem, 12vw, 8rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 1rem 0;
+  }
+
+  .subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: #aaa;
+    max-width: 700px;
+    line-height: 1.5;
+  }
+
+  .feature-photo { margin-bottom: 6rem; }
+
+  .photo {
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #222;
+  }
+
+  .photo img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .photo figcaption {
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    color: #888;
+    background: #111;
+  }
+
+  .block {
+    margin-bottom: 6rem;
+    padding-top: 4rem;
+    border-top: 1px solid #222;
+  }
+
+  .block-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .block-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+  }
+
+  .block-h {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .block-p {
+    font-size: 1.1rem;
+    color: #aaa;
+    line-height: 1.7;
+  }
+
+  .role-text {
+    font-size: 1.2rem;
+    color: #aaa;
+    line-height: 1.7;
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  .research {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .research-card {
+    padding: 2rem;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 16px;
+    text-align: center;
+  }
+
+  .research-value {
+    display: block;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+
+  .research-label {
+    font-size: 0.9rem;
+    color: #888;
+  }
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+
+  .shot {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #222;
+    background: #111;
+    transition: border-color 0.3s ease;
+  }
+
+  .shot:hover { border-color: var(--accent); }
+
+ .shot img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #0a0a0a;
+    cursor: zoom-in;
+  }
+
+  .shot figcaption {
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    color: #888;
+  }
+
+  .quotes {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .quote {
+    margin: 0;
+    padding: 2rem;
+    background: #111;
+    border: 1px solid #222;
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+  }
+
+  .quote p {
+    font-size: 1.2rem;
+    color: #ddd;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 4rem 0;
+    border-top: 1px solid #222;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .next:hover .next-title { color: var(--accent); }
+
+  .next-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  .next-title {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 800;
+    color: var(--fg);
+    transition: color 0.3s ease;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 2rem;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+</style>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const shots = document.querySelectorAll('.shot img, .photo img');
+
+  shots.forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightbox.addEventListener('click', () => {
+    lightbox.classList.remove('open');
+  });
+</script>

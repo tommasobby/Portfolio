@@ -1,17 +1,558 @@
 ---
+import Layout from '../layouts/Layout.astro';
 
+const projects = [
+  {
+    slug: "/peek",
+    title: "Peek",
+    tag: "AI · Computer Vision",
+    desc: "A fully local AI system that tracks objects around your home. Built end to end, from the model to the app.",
+    cover: "/peek/cover.svg",
+    logo: true,
+  },
+  {
+    slug: "/unlovable",
+    title: "Unlovable",
+    tag: "AI · Product · Research",
+    desc: "An AI companion that helps people through breakups. I led user research and testing.",
+    cover: "/unlovable/testing.jpg",
+    logo: false,
+  },
+  {
+    slug: "/pcm-door",
+    title: "Thermoregulating Door",
+    tag: "Product Design",
+    desc: "A door that passively regulates room temperature using phase change materials. Bachelor's thesis at ISIA Pescara.",
+    cover: "/pcm-door/cover.jpg",
+    logo: false,
+  },
+  {
+    slug: "/koffer",
+    title: "Koffer",
+    tag: "Brand Identity",
+    desc: "Visual identity for a sustainable food packaging brand, built around the idea of a suitcase.",
+    cover: "/koffer/box.png",
+    logo: false,
+  },
+  {
+    slug: "/desk-3d",
+    title: "3D Desk Reconstruction",
+    tag: "3D · Computer Graphics",
+    desc: "A photorealistic 3D recreation of a real desk setup, modeled and rendered in 3ds Max.",
+    cover: "/desk-3d/render.jpg",
+    logo: false,
+  },
+];
+
+const skills = [
+  "AI Products", "Computer Vision", "UX Research", "Product Design",
+  "Python", "React Native", "Brand Identity", "Human Computer Interaction",
+];
 ---
+<Layout title="Tommaso Quintiliani — AI & Design">
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <p class="intro">Portfolio 2026</p>
+        <p class="intro">Barcelona, ES</p>
+      </div>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h1 class="name">
+            <span class="line">Tommaso</span>
+            <span class="line">Quintiliani</span>
+          </h1>
+
+          <p class="tagline">
+            I build <span class="accent">AI products</span> with a design background.
+          </p>
+
+          <div class="hero-meta">
+            <span class="status">
+              <span class="pulse"></span>
+              Open to new roles
+            </span>
+            <span class="meta-item">MSc Human Interaction and AI, Elisava</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="phone">
+            <img src="/peek/hero-mockup.png" alt="Peek app screen" />
+          </div>
+          <div class="phone-shadow"></div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+  </main>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-group">
+        {skills.map((s) => <span class="marquee-item">{s}</span>)}
+      </span>
+      <span class="marquee-group">
+        {skills.map((s) => <span class="marquee-item">{s}</span>)}
+      </span>
+    </div>
+  </div>
+
+  <main>
+    <section class="work">
+      <p class="section-label">Selected work</p>
+      {projects.map((p) => (
+        <a href={p.slug} class="project">
+          <div class={`project-media ${p.logo ? "is-logo" : ""}`}>
+            <img src={p.cover} alt={p.title} />
+          </div>
+          <div class="project-info">
+            <span class="project-tag">{p.tag}</span>
+            <h2 class="project-title">{p.title}</h2>
+            <p class="project-desc">{p.desc}</p>
+            <span class="project-link">View project →</span>
+          </div>
+        </a>
+      ))}
+    </section>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <p class="footer-label">Get in touch</p>
+        <h2 class="footer-title">Let's build<br/>something.</h2>
+      </div>
+
+      <div class="footer-grid">
+        <a href="mailto:tquintiliani02@gmail.com" class="footer-card">
+          <span class="footer-card-label">Email</span>
+          <span class="footer-card-value">tquintiliani02@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/tommaso-quintiliani-317597348/" target="_blank" class="footer-card">
+          <span class="footer-card-label">LinkedIn</span>
+          <span class="footer-card-value">tommaso-quintiliani</span>
+        </a>
+        <a href="https://github.com/tommasobby" target="_blank" class="footer-card">
+          <span class="footer-card-label">GitHub</span>
+          <span class="footer-card-value">tommasobby</span>
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Barcelona, Spain</span>
+        <span>Work in progress, always.</span>
+      </div>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  main {
+    padding: 0 2rem;
+  }
+
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    padding: 2rem 0;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+
+  .intro {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.9fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .name {
+    font-size: clamp(3rem, 10vw, 8.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+
+  .line {
+    display: block;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .line:nth-child(1) { animation-delay: 0.1s; }
+  .line:nth-child(2) { animation-delay: 0.25s; }
+
+  .tagline {
+    font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+    font-weight: 500;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .accent { color: var(--accent); }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.55s forwards;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--fg);
+    border: 1px solid #222;
+    padding: 0.6rem 1.1rem;
+    border-radius: 100px;
+  }
+
+  .pulse {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .meta-item {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Phone mockup ---------- */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+
+  .phone {
+    position: relative;
+    width: 100%;
+    max-width: 205px;
+    background: #000;
+    border-radius: 26px;
+    border: 2px solid #1e1e1e;
+    box-shadow:
+      0 0 0 2px #0a0a0a,
+      0 30px 60px -30px rgba(212, 255, 63, 0.12),
+      0 20px 50px -25px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    animation: float 7s ease-in-out infinite;
+    transform: rotate(-1deg);
+    transform-origin: center;
+  }
+
+  .phone img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .phone-shadow {
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55%;
+    height: 24px;
+    background: radial-gradient(ellipse, rgba(212, 255, 63, 0.12), transparent 70%);
+    filter: blur(18px);
+    z-index: -1;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+
+  .scroll-line {
+    display: block;
+    width: 1px;
+    height: 56px;
+    background: #333;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: var(--accent);
+    animation: scrollDrop 1.8s ease-in-out infinite;
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee {
+    overflow: hidden;
+    border-top: 1px solid #1a1a1a;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 1.6rem 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 36s linear infinite;
+  }
+
+  .marquee-group {
+    display: flex;
+  }
+
+  .marquee-item {
+    font-size: clamp(1.6rem, 4vw, 3rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px #2e2e2e;
+    padding-right: 3rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+    .phone { animation: none; }
+  }
+
+  /* ---------- Work list ---------- */
+  .work {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 0;
+  }
+
+  .section-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 3rem;
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    text-decoration: none;
+    color: var(--fg);
+    border-top: 1px solid #222;
+    padding: 3rem 0;
+    transition: border-color 0.4s ease;
+  }
+
+  .project:hover { border-color: var(--accent); }
+
+  .project-media {
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #111;
+  }
+
+  .project-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .project-media.is-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f0f0f;
+  }
+
+  .project-media.is-logo img {
+    width: 88%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .project:hover .project-media img { transform: scale(1.05); }
+
+  .project-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .project-desc {
+    font-size: 1.05rem;
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-link {
+    font-size: 1rem;
+    color: var(--accent);
+    font-weight: 600;
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+
+  .project:hover .project-link { transform: translateX(6px); }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8rem 0 4rem;
+    border-top: 1px solid #222;
+  }
+
+  .footer-top { margin-bottom: 5rem; }
+
+  .footer-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .footer-title {
+    font-size: clamp(2.5rem, 9vw, 7rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 5rem;
+  }
+
+  .footer-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 2rem;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .footer-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .footer-card-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+
+  .footer-card-value {
+    font-size: 1.15rem;
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding-top: 3rem;
+    border-top: 1px solid #222;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+  }
+
+  @media (max-width: 700px) {
+    .project {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .hero-top { flex-direction: column; gap: 0.5rem; }
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212, 255, 63, 0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(212, 255, 63, 0); }
+  }
+
+  @keyframes scrollDrop {
+    0% { top: -50%; }
+    100% { top: 110%; }
+  }
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: rotate(-1deg) translateY(0); }
+    50% { transform: rotate(-1deg) translateY(-12px); }
+  }
+</style>
